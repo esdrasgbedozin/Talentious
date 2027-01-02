@@ -328,7 +328,9 @@ jobs:
               -H 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json' \
               "https://${{ env.REGISTRY }}/v2/${{ env.PROJECT_ID }}/${{ env.REPOSITORY }}/export-service/manifests/${EXPECTED_DIGEST}" \
               | jq -r '.manifests[]? | select(.platform.os=="linux" and .platform.architecture=="amd64") | .digest' \
-              | head -n1) || EXPECTED_AMD64=""
+              | head -n1)
+            # (sans pipefail : si curl échoue, jq reçoit un flux vide => EXPECTED_AMD64
+            # vide => seule la comparaison directe au digest du tag reste possible.)
             echo "export-service révision Ready: $EXPORT_REV"
             echo "  servi   : $SERVING_DIGEST"
             echo "  attendu : $EXPECTED_DIGEST (tag ${{ github.sha }})"
