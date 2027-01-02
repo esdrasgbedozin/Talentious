@@ -99,7 +99,10 @@ variable "vertex_billing_service_id" {
 variable "budget_monthly_eur" {
   description = "Plafond du budget mensuel global, en EUR (devise = celle du compte de facturation)."
   type        = number
-  default     = 50
+  # 20 EUR (2027-01-02) : remplace les deux budgets « talentious-budget-20 »
+  # créés à la main en juillet 2026 (hors IaC, dont un doublon). Facture
+  # visée après cpu_idle ≈ 10-14 EUR HT : alertes à 10 / 16 / 20 / 24 EUR.
+  default = 20
 }
 
 variable "budget_vertex_eur" {
