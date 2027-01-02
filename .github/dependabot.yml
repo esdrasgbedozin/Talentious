@@ -66,6 +66,11 @@ updates:
       docker:
         patterns: ["*"]
     ignore:
+      # Python 3.x : Dependabot classe 3.11 -> 3.15 en « mineur », la règle
+      # semver-major ne l'attrape pas (PR #47 revertée, #93/#94). Montée de
+      # version Python = délibérée, testée, à la main (cf. en-tête).
+      - dependency-name: "python"
+        versions: [">=3.12"]
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
@@ -90,6 +95,11 @@ updates:
       docker:
         patterns: ["*"]
     ignore:
+      # Python 3.x : Dependabot classe 3.11 -> 3.15 en « mineur », la règle
+      # semver-major ne l'attrape pas (PR #47 revertée, #93/#94). Montée de
+      # version Python = délibérée, testée, à la main (cf. en-tête).
+      - dependency-name: "python"
+        versions: [">=3.12"]
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
@@ -102,6 +112,11 @@ updates:
       docker:
         patterns: ["*"]
     ignore:
+      # Python 3.x : Dependabot classe 3.11 -> 3.15 en « mineur », la règle
+      # semver-major ne l'attrape pas (PR #47 revertée, #93/#94). Montée de
+      # version Python = délibérée, testée, à la main (cf. en-tête).
+      - dependency-name: "python"
+        versions: [">=3.12"]
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
@@ -114,5 +129,10 @@ updates:
       docker:
         patterns: ["*"]
     ignore:
+      # Python 3.x : Dependabot classe 3.11 -> 3.15 en « mineur », la règle
+      # semver-major ne l'attrape pas (PR #47 revertée, #93/#94). Montée de
+      # version Python = délibérée, testée, à la main (cf. en-tête).
+      - dependency-name: "python"
+        versions: [">=3.12"]
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]

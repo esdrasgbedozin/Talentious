@@ -72,6 +72,7 @@ lerna-debug.log*
 infra/.terraform/
 infra/*.tfplan
 infra/tf.plan
+infra/*.plan
 infra/.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
