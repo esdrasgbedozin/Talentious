@@ -611,6 +611,10 @@ resource "google_cloud_run_v2_service" "frontend" {
           cpu    = "1"
           memory = "512Mi"
         }
+        # Facturation à la requête : Next (standalone) ne fait aucun travail
+        # hors requête. Sans cette ligne, le provider pose cpu_idle=false dès
+        # qu'un bloc resources existe (instance payée tant qu'elle vit).
+        cpu_idle = true
       }
     }
   }
