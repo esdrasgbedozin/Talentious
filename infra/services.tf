@@ -141,6 +141,7 @@ resource "google_cloud_run_v2_service" "parser" {
           cpu    = "1"
           memory = "1Gi" # SDK Vertex embarqué (M8-T01)
         }
+        cpu_idle = true # requête/réponse synchrone, aucun travail hors requête
       }
       env {
         name  = "LOG_LEVEL"
@@ -193,6 +194,7 @@ resource "google_cloud_run_v2_service" "analyseur" {
           cpu    = "1"
           memory = "1Gi"
         }
+        cpu_idle = true # requête/réponse synchrone, aucun travail hors requête
       }
       env {
         name  = "GCP_PROJECT_ID"
@@ -249,6 +251,7 @@ resource "google_cloud_run_v2_service" "redacteur" {
           cpu    = "1"
           memory = "1Gi"
         }
+        cpu_idle = true # requête/réponse synchrone, aucun travail hors requête
       }
       env {
         name  = "GCP_PROJECT_ID"
@@ -335,9 +338,11 @@ resource "google_cloud_run_v2_service" "export" {
           cpu    = "2"   # Chromium : rendu CPU-intensif
           memory = "2Gi" # navigateur + /tmp en mémoire (FS Cloud Run en RAM)
         }
-        # Rendu borné à la requête (pas de tâche de fond) : CPU throttlé au repos
-        # (cpu_idle défaut = true → coût nul au repos, scale-to-zero). Boost au
-        # démarrage pour accélérer le cold start de Chromium (min = 0).
+        # Rendu borné à la requête (pas de tâche de fond) : CPU throttlé au repos.
+        # cpu_idle EXPLICITE : avec un bloc resources, le provider pose false
+        # par défaut (constaté en prod le 2027-01-02). Boost au démarrage pour
+        # accélérer le cold start de Chromium (min = 0).
+        cpu_idle          = true
         startup_cpu_boost = true
       }
       # Le bac à sable Chromium exige des privilèges absents sur Cloud Run →
@@ -611,6 +616,10 @@ resource "google_cloud_run_v2_service" "frontend" {
           cpu    = "1"
           memory = "512Mi"
         }
+        # Facturation à la requête : Next (standalone) ne fait aucun travail
+        # hors requête. Sans cette ligne, le provider pose cpu_idle=false dès
+        # qu'un bloc resources existe (instance payée tant qu'elle vit).
+        cpu_idle = true
       }
     }
   }
